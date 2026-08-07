@@ -68,19 +68,23 @@ module.exports = async function handler(req, res) {
     const clean = sanitizeFilename(filename);
     const key = `${targetFolder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${clean}`;
 
+    // Forces the browser to download (not open inline) when a visitor clicks the
+    // download icon on the public site, even though the file is served cross-origin.
+    // The client MUST send this exact header on its PUT, or the presigned
+    // signature (which covers this header) will be rejected as SignatureDoesNotMatch.
+    const contentDisposition = `attachment; filename="${clean}"`;
+
     const command = new PutObjectCommand({
       Bucket: process.env.S3_BUCKET,
       Key: key,
       ContentType: contentType,
-      // Forces the browser to download (not open inline) when a visitor clicks the
-      // download icon on the public site, even though the file is served cross-origin.
-      ContentDisposition: `attachment; filename="${clean}"`,
+      ContentDisposition: contentDisposition,
     });
 
     const uploadUrl = await getSignedUrl(s3, command, { expiresIn: 120 }); // 2 minutes to use it
     const publicUrl = `https://${process.env.S3_BUCKET}.s3.${process.env.AWS_REGION}.amazonaws.com/${key}`;
 
-    return res.status(200).json({ uploadUrl, publicUrl, key });
+    return res.status(200).json({ uploadUrl, publicUrl, key, contentDisposition });
   } catch (err) {
     console.error("s3-presign error:", err);
     return res.status(500).json({ error: "Could not generate upload URL" });

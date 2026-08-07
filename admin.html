@@ -380,11 +380,14 @@
   };
   const MAX_FILE_BYTES = 15 * 1024 * 1024;
 
-  function uploadToS3(uploadUrl, file, contentType, onProgress){
+  function uploadToS3(uploadUrl, file, contentType, contentDisposition, onProgress){
     return new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
       xhr.open('PUT', uploadUrl);
       xhr.setRequestHeader('Content-Type', contentType);
+      // Must match the Content-Disposition the server signed into the URL exactly,
+      // or S3 rejects the upload with SignatureDoesNotMatch.
+      xhr.setRequestHeader('Content-Disposition', contentDisposition);
       xhr.upload.onprogress = (evt) => {
         if (evt.lengthComputable && onProgress) onProgress(Math.round((evt.loaded / evt.total) * 100));
       };
@@ -423,9 +426,9 @@
         body: JSON.stringify({ filename: file.name, contentType: file.type, folder: 'releases' }),
       });
       if (!presignRes.ok) throw new Error('Could not get upload URL');
-      const { uploadUrl, publicUrl, key } = await presignRes.json();
+      const { uploadUrl, publicUrl, key, contentDisposition } = await presignRes.json();
 
-      await uploadToS3(uploadUrl, file, file.type, (pct) => { el('progressBar').style.width = pct + '%'; });
+      await uploadToS3(uploadUrl, file, file.type, contentDisposition, (pct) => { el('progressBar').style.width = pct + '%'; });
 
       await addDoc(collection(db, 'releases'), {
         title, category, fileType,
