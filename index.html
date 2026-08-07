@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>District Educational Office, Krishna District | Government of Andhra Pradesh</title>
+<meta name="description" content="Official website of the District Educational Office, Krishna District, Government of Andhra Pradesh. Notifications, circulars, government orders, results and public releases." />
+<link rel="icon" href="images/district-logo.png" type="image/png" />
+
+<style>
+  :root{
+    --navy:#0a3161;
+    --navy-dark:#062044;
+    --gold:#c9a227;
+    --gold-dark:#a9841c;
+    --maroon:#7a1f2b;
+    --bg:#f4f6f9;
+    --card:#ffffff;
+    --text:#1c2530;
+    --muted:#5b6672;
+    --border:#dfe4ea;
+    --radius:10px;
+    --shadow:0 2px 10px rgba(10,49,97,0.08);
+    --shadow-lg:0 10px 30px rgba(10,49,97,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.55;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  .container{max-width:1180px;margin:0 auto;padding:0 20px;}
+
+  /* Skip link */
+  .skip-link{
+    position:absolute;left:-999px;top:0;background:var(--gold);color:var(--navy-dark);
+    padding:10px 16px;z-index:1000;font-weight:600;border-radius:0 0 8px 0;
+  }
+  .skip-link:focus{left:0;}
+
+  /* Utility bar */
+  .utility-bar{background:var(--navy-dark);color:#dbe4f0;font-size:13px;}
+  .utility-bar .container{display:flex;justify-content:space-between;align-items:center;height:34px;flex-wrap:wrap;}
+  .utility-bar a{text-decoration:none;color:#dbe4f0;opacity:.9;}
+  .utility-bar a:hover{opacity:1;text-decoration:underline;}
+  .text-size-controls{display:flex;gap:8px;align-items:center;}
+  .text-size-controls button{
+    background:transparent;border:1px solid #3c5a86;color:#dbe4f0;border-radius:4px;
+    width:24px;height:24px;cursor:pointer;font-size:11px;line-height:1;
+  }
+  .text-size-controls button:hover{background:#123a6b;}
+
+  /* Header */
+  header.site-header{background:#fff;border-bottom:4px solid var(--gold);}
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;gap:18px;
+    padding:16px 20px;flex-wrap:wrap;
+  }
+  .brand-left,.brand-right{display:flex;align-items:center;gap:12px;}
+  .brand-left img{height:58px;width:auto;}
+  .brand-right img{height:58px;width:auto;}
+  .brand-title{text-align:center;flex:1;min-width:260px;}
+  .brand-title .en{font-size:20px;font-weight:700;color:var(--navy);letter-spacing:.2px;}
+  .brand-title .te{font-size:16px;color:var(--maroon);font-weight:600;margin-top:2px;}
+  .brand-title .sub{font-size:13px;color:var(--muted);margin-top:4px;}
+  .gov-line{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;}
+
+  /* Nav */
+  nav.main-nav{background:var(--navy);position:sticky;top:0;z-index:100;box-shadow:var(--shadow);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:0 20px;}
+  .nav-links{list-style:none;display:flex;margin:0;padding:0;}
+  .nav-links a{
+    display:block;padding:14px 18px;color:#fff;text-decoration:none;font-size:14.5px;font-weight:600;
+    letter-spacing:.2px;border-bottom:3px solid transparent;
+  }
+  .nav-links a:hover,.nav-links a:focus{border-bottom-color:var(--gold);background:rgba(255,255,255,.06);}
+  .nav-toggle{display:none;background:none;border:none;color:#fff;font-size:22px;padding:12px;cursor:pointer;}
+  .admin-link{
+    color:#fff;text-decoration:none;font-size:13px;border:1px solid rgba(255,255,255,.4);
+    padding:6px 12px;border-radius:20px;white-space:nowrap;
+  }
+  .admin-link:hover{background:rgba(255,255,255,.12);}
+
+  @media(max-width:820px){
+    .nav-links{
+      display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--navy);
+      box-shadow:var(--shadow-lg);
+    }
+    .nav-links.open{display:flex;}
+    .nav-toggle{display:block;}
+  }
+
+  /* Hero */
+  .hero{position:relative;height:440px;overflow:hidden;color:#fff;}
+  .hero-slide{
+    position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;
+    transition:opacity 1.2s ease-in-out;
+  }
+  .hero-slide.active{opacity:1;}
+  .hero-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(6,32,68,.55) 0%, rgba(6,32,68,.72) 55%, rgba(6,32,68,.92) 100%);
+  }
+  .hero-content{
+    position:relative;height:100%;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;text-align:center;padding:20px;
+  }
+  .hero-content .te{font-size:28px;font-weight:700;}
+  .hero-content .en{font-size:34px;font-weight:800;margin-top:6px;}
+  .hero-content .tag{font-size:15px;margin-top:14px;color:#e6ecf5;max-width:640px;}
+  .hero-cta{
+    margin-top:26px;background:var(--gold);color:var(--navy-dark);font-weight:700;
+    padding:12px 26px;border-radius:26px;text-decoration:none;font-size:14.5px;
+    box-shadow:0 6px 18px rgba(0,0,0,.25);
+  }
+  .hero-cta:hover{background:#dab536;}
+
+  /* Section generic */
+  section{padding:56px 0;}
+  .section-head{text-align:center;margin-bottom:36px;}
+  .section-head h2{font-size:26px;color:var(--navy);margin:0 0 8px;}
+  .section-head p{color:var(--muted);margin:0;font-size:15px;}
+  .gold-underline{width:60px;height:3px;background:var(--gold);margin:12px auto 0;}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:36px;align-items:start;}
+  @media(max-width:860px){.about-grid{grid-template-columns:1fr;}}
+  .about-text h3{color:var(--navy);font-size:19px;margin-top:0;}
+  .about-text ul{padding-left:20px;color:var(--text);}
+  .about-text li{margin-bottom:8px;}
+  .info-card{
+    background:var(--card);border-left:4px solid var(--gold);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:24px;
+  }
+  .info-card h4{margin:0 0 14px;color:var(--navy);font-size:16px;}
+  .info-row{display:flex;gap:10px;margin-bottom:12px;font-size:14px;}
+  .info-row .ic{color:var(--gold-dark);flex-shrink:0;margin-top:2px;}
+  .info-row .lbl{color:var(--muted);display:block;font-size:12px;text-transform:uppercase;letter-spacing:.4px;}
+
+  /* Notifications */
+  .notifications{background:#eef1f6;}
+  .filter-chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:28px;}
+  .chip{
+    border:1px solid var(--border);background:#fff;color:var(--navy);padding:8px 16px;border-radius:20px;
+    font-size:13.5px;cursor:pointer;font-weight:600;
+  }
+  .chip.active,.chip:hover{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .release-list{display:flex;flex-direction:column;gap:12px;max-width:900px;margin:0 auto;}
+  .release-item{
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    display:flex;align-items:center;gap:16px;padding:16px 18px;
+  }
+  .file-badge{
+    width:46px;height:46px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;font-size:11px;font-weight:800;color:#fff;letter-spacing:.3px;
+  }
+  .file-badge.pdf{background:#c0392b;}
+  .file-badge.xlsx{background:#1e7d47;}
+  .release-body{flex:1;min-width:0;}
+  .release-title{font-weight:700;color:var(--text);font-size:15px;margin:0 0 6px;word-break:break-word;}
+  .release-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted);}
+  .cat-badge{
+    background:#e7edf7;color:var(--navy);padding:2px 10px;border-radius:12px;font-weight:600;font-size:11.5px;
+  }
+  .download-btn{
+    flex-shrink:0;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;
+    display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .15s;
+  }
+  .download-btn:hover{background:var(--gold-dark);}
+  .state-msg{text-align:center;color:var(--muted);padding:30px 10px;font-size:14.5px;}
+  .spinner{
+    width:30px;height:30px;border:3px solid #cdd6e3;border-top-color:var(--navy);border-radius:50%;
+    margin:0 auto 12px;animation:spin 0.9s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+  @media(max-width:860px){.contact-grid{grid-template-columns:1fr;}}
+  .map-frame{width:100%;height:320px;border:0;border-radius:var(--radius);box-shadow:var(--shadow);}
+
+  /* Footer */
+  footer{background:var(--navy-dark);color:#c9d4e3;padding:44px 0 0;font-size:14px;}
+  .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px;padding-bottom:30px;}
+  @media(max-width:760px){.footer-grid{grid-template-columns:1fr;}}
+  footer h5{color:#fff;font-size:15px;margin:0 0 14px;}
+  footer p, footer li{color:#aebbcf;}
+  footer ul{list-style:none;padding:0;margin:0;}
+  footer li{margin-bottom:9px;}
+  footer a{text-decoration:none;color:#aebbcf;}
+  footer a:hover{color:#fff;}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,.12);padding:16px 20px;text-align:center;
+    font-size:12.5px;color:#93a2ba;
+  }
+  .footer-bottom a{color:#c9d4e3;}
+
+  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<div class="utility-bar">
+  <div class="container">
+    <span>భారత ప్రభుత్వం &middot; Government of India | ఆంధ్రప్రదేశ్ ప్రభుత్వం &middot; Government of Andhra Pradesh</span>
+    <div class="text-size-controls" aria-label="Adjust text size">
+      <button type="button" onclick="adjustTextSize(-1)" aria-label="Decrease text size">A-</button>
+      <button type="button" onclick="adjustTextSize(0)" aria-label="Reset text size">A</button>
+      <button type="button" onclick="adjustTextSize(1)" aria-label="Increase text size">A+</button>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-inner container">
+    <div class="brand-left">
+      <img src="images/ap-emblem.svg" alt="Emblem of Andhra Pradesh" />
+      <div>
+        <div class="gov-line">Government of</div>
+        <div style="font-weight:700;color:var(--navy);font-size:15px;">Andhra Pradesh</div>
+      </div>
+    </div>
+
+    <div class="brand-title">
+      <div class="te">జిల్లా విద్యా శాఖ కార్యాలయం, కృష్ణా జిల్లా</div>
+      <div class="en">District Educational Office, Krishna District</div>
+      <div class="sub">Machilipatnam &middot; Andhra Pradesh &middot; 521 001</div>
+    </div>
+
+    <div class="brand-right">
+      <div style="text-align:right;">
+        <div class="gov-line">Krishna District</div>
+        <div style="font-weight:700;color:var(--navy);font-size:15px;">కృష్ణా జిల్లా</div>
+      </div>
+      <img src="images/district-logo.png" alt="Krishna District Emblem" />
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav" aria-label="Primary">
+  <div class="nav-inner">
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#main-content">Home</a></li>
+      <li><a href="#about">About the Office</a></li>
+      <li><a href="#notifications">Notifications &amp; Releases</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="admin-link" href="admin.html">Admin Login</a>
+  </div>
+</nav>
+
+<main id="main-content">
+
+  <section class="hero" aria-label="Welcome banner">
+    <div class="hero-slide active" style="background-image:url('images/banner-prakasam-barrage.jpg');"></div>
+    <div class="hero-slide" style="background-image:url('images/banner-indrakeeladri.jpg');"></div>
+    <div class="hero-slide" style="background-image:url('images/banner-kanakadurga.jpg');"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="te">జిల్లా విద్యా శాఖ కార్యాలయం &mdash; కృష్ణా జిల్లా</div>
+      <div class="en">District Educational Office &mdash; Krishna District</div>
+      <p class="tag">Working towards quality school education for every child in Krishna District, in line with the Right of Children to Free and Compulsory Education Act.</p>
+      <a href="#notifications" class="hero-cta">View Notifications &amp; Releases</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container about-grid">
+      <div class="about-text">
+        <div class="section-head" style="text-align:left;margin-bottom:20px;">
+          <h2 style="margin-bottom:0;">About the Office</h2>
+          <div class="gold-underline" style="margin-left:0;"></div>
+        </div>
+        <h3>District Educational Office, Krishna District</h3>
+        <p>The District Educational Office (DEO), Krishna District functions under the School Education Department, Government of Andhra Pradesh. The office is responsible for the administration, monitoring and implementation of primary and secondary education programmes across the district, and for ensuring free and compulsory education to all children in the 6&ndash;14 age group under the RTE Act.</p>
+        <p>Key functions of this office include:</p>
+        <ul>
+          <li>Implementation of the Right to Education (RTE) Act across schools in the district</li>
+          <li>Monitoring the Mid-Day Meal Scheme in government and aided schools</li>
+          <li>Distribution of free textbooks and uniforms to eligible students</li>
+          <li>Rollout of digital classroom and e-learning initiatives</li>
+          <li>Teacher training, recruitment coordination and school inspections</li>
+          <li>Publishing official notifications, circulars, government orders and examination results</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h4>Office Information</h4>
+        <div class="info-row">
+          <span class="ic">&#9733;</span>
+          <div><span class="lbl">District Educational Officer</span>M.V. Rajya Lakshmi</div>
+        </div>
+        <div class="info-row">
+          <span class="ic">&#8962;</span>
+          <div><span class="lbl">Address</span>District Educational Office, Machilipatnam, Krishna District, Andhra Pradesh &ndash; 521 001</div>
+        </div>
+        <div class="info-row">
+          <span class="ic">&#9742;</span>
+          <div><span class="lbl">Phone</span>+91 98499 09106</div>
+        </div>
+        <div class="info-row">
+          <span class="ic">&#9993;</span>
+          <div><span class="lbl">Email</span>deo_krishnadt@yahoo.co.in</div>
+        </div>
+        <div class="info-row">
+          <span class="ic">&#128337;</span>
+          <div><span class="lbl">Office Hours</span>Monday &ndash; Saturday, 10:30 AM &ndash; 5:00 PM</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="notifications" class="notifications">
+    <div class="container">
+      <div class="section-head">
+        <h2>Notifications &amp; Releases</h2>
+        <p>Circulars, Government Orders, Press Releases and Results published by this office</p>
+        <div class="gold-underline"></div>
+      </div>
+
+      <div class="filter-chips" id="filterChips">
+        <button class="chip active" data-cat="All">All</button>
+        <button class="chip" data-cat="Notification">Notification</button>
+        <button class="chip" data-cat="Circular">Circular</button>
+        <button class="chip" data-cat="G.O.">G.O.</button>
+        <button class="chip" data-cat="Results">Results</button>
+        <button class="chip" data-cat="Recruitment">Recruitment</button>
+        <button class="chip" data-cat="Press Release">Press Release</button>
+      </div>
+
+      <div class="release-list" id="releaseList">
+        <div class="state-msg" id="releaseState"><div class="spinner"></div>Loading notifications&hellip;</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <h2>Contact Us</h2>
+        <p>Reach the District Educational Office, Krishna District</p>
+        <div class="gold-underline"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="info-card">
+          <h4>District Educational Office, Krishna District</h4>
+          <div class="info-row"><span class="ic">&#8962;</span><div><span class="lbl">Address</span>Machilipatnam, Krishna District, Andhra Pradesh &ndash; 521 001</div></div>
+          <div class="info-row"><span class="ic">&#9742;</span><div><span class="lbl">Phone</span>+91 98499 09106</div></div>
+          <div class="info-row"><span class="ic">&#9993;</span><div><span class="lbl">Email</span>deo_krishnadt@yahoo.co.in &middot; deokrishna2816@gmail.com</div></div>
+          <div class="info-row"><span class="ic">&#9993;</span><div><span class="lbl">SSC Section</span>ssc_krishnadt@yahoo.co.in</div></div>
+        </div>
+        <iframe class="map-frame" title="Map to District Educational Office, Machilipatnam" loading="lazy"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=81.115%2C16.155%2C81.155%2C16.195&layer=mapnik&marker=16.1752%2C81.1354">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <h5>District Educational Office, Krishna District</h5>
+      <p>Machilipatnam, Krishna District, Andhra Pradesh &ndash; 521 001<br />Phone: +91 98499 09106<br />Email: deo_krishnadt@yahoo.co.in</p>
+    </div>
+    <div>
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#main-content">Home</a></li>
+        <li><a href="#about">About the Office</a></li>
+        <li><a href="#notifications">Notifications &amp; Releases</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="admin.html">Admin Login</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Related Links</h5>
+      <ul>
+        <li><a href="https://ap.gov.in" target="_blank" rel="noopener">Government of Andhra Pradesh</a></li>
+        <li><a href="https://krishna.ap.gov.in" target="_blank" rel="noopener">Krishna District Portal</a></li>
+        <li><a href="https://www.digitalindia.gov.in" target="_blank" rel="noopener">Digital India</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; <span id="year"></span> District Educational Office, Krishna District, Government of Andhra Pradesh. All Rights Reserved.<br />
+    Content owned and maintained by DEO Krishna &middot; Website designed &amp; developed by CodeXaura IT Solutions
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Text size controls
+  let textScale = 0;
+  function adjustTextSize(delta){
+    textScale = delta === 0 ? 0 : Math.max(-1, Math.min(2, textScale + delta));
+    document.body.style.fontSize = (16 + textScale * 1.5) + 'px';
+  }
+
+  // Hero slideshow
+  const slides = document.querySelectorAll('.hero-slide');
+  let slideIndex = 0;
+  setInterval(() => {
+    slides[slideIndex].classList.remove('active');
+    slideIndex = (slideIndex + 1) % slides.length;
+    slides[slideIndex].classList.add('active');
+  }, 5500);
+</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, collection, getDocs, query, orderBy, limit }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCC3N48PUqKMfIS4l-s4QKSawGM82mba4E",
+    authDomain: "deo-krishna.firebaseapp.com",
+    projectId: "deo-krishna",
+    storageBucket: "deo-krishna.firebasestorage.app",
+    messagingSenderId: "670034956313",
+    appId: "1:670034956313:web:648bc88c54b6a2cd675a88",
+  };
+
+  const downloadIcon = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+  const listEl = document.getElementById('releaseList');
+  const stateEl = document.getElementById('releaseState');
+  const chips = document.querySelectorAll('.chip');
+
+  let allReleases = [];
+  let activeCategory = 'All';
+
+  function formatDate(ts){
+    try {
+      const d = ts && ts.toDate ? ts.toDate() : new Date(ts);
+      return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    } catch(e){ return ''; }
+  }
+
+  function render(){
+    const items = activeCategory === 'All'
+      ? allReleases
+      : allReleases.filter(r => r.category === activeCategory);
+
+    if (stateEl) stateEl.remove();
+
+    if (items.length === 0){
+      listEl.innerHTML = `<div class="state-msg">No notifications found in this category yet.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = items.map(r => {
+      const badgeClass = r.fileType === 'xlsx' ? 'xlsx' : 'pdf';
+      const badgeLabel = r.fileType === 'xlsx' ? 'XLS' : 'PDF';
+      return `
+        <div class="release-item">
+          <div class="file-badge ${badgeClass}">${badgeLabel}</div>
+          <div class="release-body">
+            <p class="release-title">${escapeHtml(r.title || 'Untitled')}</p>
+            <div class="release-meta">
+              <span class="cat-badge">${escapeHtml(r.category || 'Notification')}</span>
+              <span>${formatDate(r.createdAt)}</span>
+            </div>
+          </div>
+          <a class="download-btn" href="${r.fileUrl}" target="_blank" rel="noopener" aria-label="Download ${escapeHtml(r.title || 'file')}">
+            ${downloadIcon}
+          </a>
+        </div>`;
+    }).join('');
+  }
+
+  function escapeHtml(str){
+    return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      activeCategory = chip.dataset.cat;
+      render();
+    });
+  });
+
+  async function loadReleases(){
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const q = query(collection(db, 'releases'), orderBy('createdAt', 'desc'), limit(100));
+      const snap = await getDocs(q);
+      allReleases = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      render();
+    } catch (err) {
+      console.error('Failed to load releases:', err);
+      listEl.innerHTML = `<div class="state-msg">Unable to load notifications right now. Please try again later.</div>`;
+    }
+  }
+
+  loadReleases();
+</script>
+
+</body>
+</html>

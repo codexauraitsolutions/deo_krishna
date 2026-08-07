@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Panel | District Educational Office, Krishna District</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="images/district-logo.png" type="image/png" />
+
+<style>
+  :root{
+    --navy:#0a3161; --navy-dark:#062044; --gold:#c9a227; --gold-dark:#a9841c;
+    --maroon:#7a1f2b; --bg:#f4f6f9; --card:#ffffff; --text:#1c2530; --muted:#5b6672;
+    --border:#dfe4ea; --radius:10px; --shadow:0 2px 10px rgba(10,49,97,0.08);
+    --danger:#c0392b; --success:#1e7d47;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--text);}
+  img{max-width:100%;display:block;}
+  button{font-family:inherit;}
+
+  /* ---------- Login screen ---------- */
+  .login-wrap{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,var(--navy) 0%, var(--navy-dark) 100%);padding:20px;
+  }
+  .login-card{
+    background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.3);
+    width:100%;max-width:400px;padding:34px 30px;
+  }
+  .login-brand{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:18px;}
+  .login-brand img{height:48px;}
+  .login-brand .titles{text-align:left;}
+  .login-brand .titles .t1{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+  .login-brand .titles .t2{font-size:15px;font-weight:700;color:var(--navy);}
+  .login-card h1{font-size:19px;text-align:center;color:var(--navy-dark);margin:0 0 22px;border-top:3px solid var(--gold);padding-top:16px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px;}
+  .field input,.field select{
+    width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:8px;font-size:14.5px;
+  }
+  .field input:focus,.field select:focus{outline:2px solid var(--navy);outline-offset:1px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:8px;
+    padding:11px 18px;font-size:14.5px;font-weight:700;cursor:pointer;
+  }
+  .btn-primary{background:var(--navy);color:#fff;width:100%;}
+  .btn-primary:hover{background:var(--navy-dark);}
+  .btn-primary:disabled{opacity:.6;cursor:not-allowed;}
+  .btn-gold{background:var(--gold);color:var(--navy-dark);}
+  .btn-gold:hover{background:var(--gold-dark);}
+  .btn-outline{background:#fff;border:1px solid var(--border);color:var(--text);}
+  .btn-outline:hover{background:#f0f2f5;}
+  .btn-danger{background:#fdecea;color:var(--danger);}
+  .btn-danger:hover{background:#f9d3ce;}
+  .btn-sm{padding:7px 12px;font-size:12.5px;}
+  .msg{font-size:13.5px;border-radius:8px;padding:10px 12px;margin-bottom:16px;}
+  .msg.error{background:#fdecea;color:var(--danger);}
+  .msg.success{background:#e9f6ee;color:var(--success);}
+  .login-links{text-align:center;margin-top:14px;font-size:13px;}
+  .login-links a{color:var(--navy);cursor:pointer;text-decoration:underline;}
+  .back-home{display:block;text-align:center;margin-top:18px;font-size:12.5px;color:#c9d4e3;text-decoration:none;}
+
+  /* ---------- Dashboard ---------- */
+  #dashboard{display:none;}
+  .topbar{background:#fff;border-bottom:1px solid var(--border);box-shadow:var(--shadow);}
+  .topbar-inner{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+  .topbar-brand{display:flex;align-items:center;gap:10px;}
+  .topbar-brand img{height:38px;}
+  .topbar-brand .t2{font-weight:700;color:var(--navy);font-size:15px;}
+  .topbar-brand .t1{font-size:11.5px;color:var(--muted);text-transform:uppercase;}
+  .user-chip{display:flex;align-items:center;gap:10px;}
+  .role-badge{
+    background:#e7edf7;color:var(--navy);padding:3px 10px;border-radius:12px;font-size:11.5px;font-weight:700;
+    text-transform:uppercase;
+  }
+  .role-badge.super{background:#fbeecb;color:var(--gold-dark);}
+
+  .tabs{max-width:1180px;margin:0 auto;padding:18px 20px 0;display:flex;gap:8px;border-bottom:1px solid var(--border);}
+  .tab-btn{
+    background:none;border:none;padding:10px 18px;font-size:14px;font-weight:600;color:var(--muted);
+    cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;
+  }
+  .tab-btn.active{color:var(--navy);border-bottom-color:var(--gold);}
+  .tab-panel{display:none;max-width:1180px;margin:0 auto;padding:26px 20px 60px;}
+  .tab-panel.active{display:block;}
+
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;}
+  .card h3{margin:0 0 18px;font-size:16.5px;color:var(--navy-dark);}
+  .grid-2{display:grid;grid-template-columns:380px 1fr;gap:22px;align-items:start;}
+  @media(max-width:900px){.grid-2{grid-template-columns:1fr;}}
+
+  .progress-wrap{height:8px;background:#e7ebf0;border-radius:4px;overflow:hidden;margin-top:10px;display:none;}
+  .progress-bar{height:100%;background:var(--gold);width:0%;transition:width .2s;}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--border);vertical-align:middle;}
+  th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.3px;}
+  .type-pill{padding:2px 9px;border-radius:10px;font-size:11px;font-weight:800;color:#fff;}
+  .type-pill.pdf{background:var(--danger);}
+  .type-pill.xlsx{background:var(--success);}
+  .cat-pill{background:#e7edf7;color:var(--navy);padding:2px 9px;border-radius:10px;font-size:11.5px;font-weight:600;}
+  .row-actions{display:flex;gap:8px;}
+  .table-empty{text-align:center;color:var(--muted);padding:26px;}
+  .link-a{color:var(--navy);text-decoration:none;font-weight:600;}
+  .link-a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<!-- ===================== LOGIN ===================== -->
+<div class="login-wrap" id="loginScreen">
+  <div class="login-card">
+    <div class="login-brand">
+      <img src="images/ap-emblem.svg" alt="Emblem of Andhra Pradesh" />
+      <div class="titles">
+        <div class="t1">Government of Andhra Pradesh</div>
+        <div class="t2">DEO Krishna &ndash; Admin Panel</div>
+      </div>
+    </div>
+    <h1>Sign in to continue</h1>
+    <div id="loginMsg"></div>
+    <form id="loginForm">
+      <div class="field">
+        <label for="loginEmail">Email address</label>
+        <input type="email" id="loginEmail" required autocomplete="username" />
+      </div>
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" required autocomplete="current-password" />
+      </div>
+      <button type="submit" class="btn btn-primary" id="loginBtn">Sign In</button>
+    </form>
+    <div class="login-links"><a id="forgotPasswordLink">Forgot password?</a></div>
+    <a href="index.html" class="back-home">&larr; Back to public website</a>
+  </div>
+</div>
+
+<!-- ===================== DASHBOARD ===================== -->
+<div id="dashboard">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <img src="images/district-logo.png" alt="Krishna District Emblem" />
+        <div>
+          <div class="t1">District Educational Office</div>
+          <div class="t2">Krishna District &ndash; Admin Panel</div>
+        </div>
+      </div>
+      <div class="user-chip">
+        <span id="userEmailLabel" style="font-size:13.5px;color:var(--muted);"></span>
+        <span class="role-badge" id="roleBadge">ADMIN</span>
+        <button class="btn btn-outline btn-sm" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="releases">Notifications &amp; Releases</button>
+    <button class="tab-btn" data-tab="admins" id="adminsTabBtn" style="display:none;">Manage Admins</button>
+  </div>
+
+  <!-- Releases tab -->
+  <div class="tab-panel active" id="tab-releases">
+    <div class="grid-2">
+      <div class="card">
+        <h3>Upload New Release</h3>
+        <div id="uploadMsg"></div>
+        <form id="uploadForm">
+          <div class="field">
+            <label for="relTitle">Title</label>
+            <input type="text" id="relTitle" placeholder="e.g. Summer Vacation Circular 2026" required />
+          </div>
+          <div class="field">
+            <label for="relCategory">Category</label>
+            <select id="relCategory" required>
+              <option value="Notification">Notification</option>
+              <option value="Circular">Circular</option>
+              <option value="G.O.">G.O. (Government Order)</option>
+              <option value="Results">Results</option>
+              <option value="Recruitment">Recruitment</option>
+              <option value="Press Release">Press Release</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="relFile">File (PDF or Excel, max 15 MB)</label>
+            <input type="file" id="relFile" accept=".pdf,.xls,.xlsx" required />
+          </div>
+          <div class="progress-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
+          <button type="submit" class="btn btn-gold" id="uploadBtn" style="width:100%;margin-top:6px;">Upload &amp; Publish</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Published Releases</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Title</th><th>Type</th><th>Category</th><th>Date</th><th>Uploaded By</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="releaseTableBody">
+              <tr><td colspan="6" class="table-empty">Loading&hellip;</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manage Admins tab (superadmin only) -->
+  <div class="tab-panel" id="tab-admins">
+    <div class="grid-2">
+      <div class="card">
+        <h3>Add Admin / Super Admin</h3>
+        <div id="adminMsg"></div>
+        <form id="addAdminForm">
+          <div class="field">
+            <label for="newAdminName">Full Name</label>
+            <input type="text" id="newAdminName" required />
+          </div>
+          <div class="field">
+            <label for="newAdminEmail">Email address</label>
+            <input type="email" id="newAdminEmail" required />
+          </div>
+          <div class="field">
+            <label for="newAdminPassword">Temporary Password</label>
+            <input type="password" id="newAdminPassword" minlength="6" required />
+          </div>
+          <div class="field">
+            <label for="newAdminRole">Role</label>
+            <select id="newAdminRole">
+              <option value="admin">Admin</option>
+              <option value="superadmin">Super Admin</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-gold" id="addAdminBtn" style="width:100%;">Create Account</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>All Admin Accounts</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Role</th><th>Added</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="adminTableBody">
+              <tr><td colspan="5" class="table-empty">Loading&hellip;</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-top:14px;">
+          Removing an account here revokes its access to this panel immediately. It does not delete the underlying
+          sign-in credentials &mdash; that requires action in the Firebase Console (Authentication &rarr; Users).
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut,
+    sendPasswordResetEmail, createUserWithEmailAndPassword
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import {
+    getFirestore, collection, addDoc, deleteDoc, doc, getDoc, setDoc, getDocs,
+    query, orderBy, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCC3N48PUqKMfIS4l-s4QKSawGM82mba4E",
+    authDomain: "deo-krishna.firebaseapp.com",
+    projectId: "deo-krishna",
+    storageBucket: "deo-krishna.firebasestorage.app",
+    messagingSenderId: "670034956313",
+    appId: "1:670034956313:web:648bc88c54b6a2cd675a88",
+  };
+
+  // Shared secret expected by /api/s3-presign (set the same value as the
+  // UPLOAD_SECRET environment variable in Vercel). This only gates the upload
+  // endpoint after a user has already signed in through Firebase Auth below.
+  const ADMIN_UPLOAD_SECRET = "e35c105d4880ddc3d8ce05865b17e17dca882816ae498391";
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  let currentUser = null;
+  let currentRole = null;
+
+  const el = (id) => document.getElementById(id);
+  const showMsg = (target, text, type) => {
+    target.innerHTML = `<div class="msg ${type}">${text}</div>`;
+  };
+  const escapeHtml = (str) => String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const formatDate = (ts) => {
+    try {
+      const d = ts && ts.toDate ? ts.toDate() : new Date(ts);
+      return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    } catch(e){ return ''; }
+  };
+
+  /* ---------------- Auth flow ---------------- */
+
+  el('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    el('loginBtn').disabled = true;
+    el('loginMsg').innerHTML = '';
+    try {
+      await signInWithEmailAndPassword(auth, el('loginEmail').value.trim(), el('loginPassword').value);
+    } catch (err) {
+      showMsg(el('loginMsg'), 'Invalid email or password.', 'error');
+      el('loginBtn').disabled = false;
+    }
+  });
+
+  el('forgotPasswordLink').addEventListener('click', async () => {
+    const email = el('loginEmail').value.trim();
+    if (!email) { showMsg(el('loginMsg'), 'Enter your email above first, then click "Forgot password?".', 'error'); return; }
+    try {
+      await sendPasswordResetEmail(auth, email);
+      showMsg(el('loginMsg'), 'Password reset email sent. Check your inbox.', 'success');
+    } catch (err) {
+      showMsg(el('loginMsg'), 'Could not send reset email. Check the address and try again.', 'error');
+    }
+  });
+
+  el('logoutBtn').addEventListener('click', () => signOut(auth));
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      currentUser = null; currentRole = null;
+      el('loginScreen').style.display = 'flex';
+      el('dashboard').style.display = 'none';
+      el('loginBtn').disabled = false;
+      return;
+    }
+
+    const roleSnap = await getDoc(doc(db, 'admins', user.uid));
+    if (!roleSnap.exists()) {
+      showMsg(el('loginMsg'), 'This account is not authorized for the admin panel. Contact your Super Admin.', 'error');
+      await signOut(auth);
+      return;
+    }
+
+    currentUser = user;
+    currentRole = roleSnap.data().role === 'superadmin' ? 'superadmin' : 'admin';
+
+    el('loginScreen').style.display = 'none';
+    el('dashboard').style.display = 'block';
+    el('userEmailLabel').textContent = user.email;
+    const badge = el('roleBadge');
+    badge.textContent = currentRole === 'superadmin' ? 'SUPER ADMIN' : 'ADMIN';
+    badge.classList.toggle('super', currentRole === 'superadmin');
+    el('adminsTabBtn').style.display = currentRole === 'superadmin' ? 'inline-block' : 'none';
+
+    loadReleases();
+    if (currentRole === 'superadmin') loadAdmins();
+  });
+
+  /* ---------------- Tabs ---------------- */
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      el('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  /* ---------------- Releases: upload ---------------- */
+
+  const ALLOWED_TYPES = {
+    'application/pdf': 'pdf',
+    'application/vnd.ms-excel': 'xlsx',
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'xlsx',
+  };
+  const MAX_FILE_BYTES = 15 * 1024 * 1024;
+
+  function uploadToS3(uploadUrl, file, contentType, onProgress){
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('PUT', uploadUrl);
+      xhr.setRequestHeader('Content-Type', contentType);
+      xhr.upload.onprogress = (evt) => {
+        if (evt.lengthComputable && onProgress) onProgress(Math.round((evt.loaded / evt.total) * 100));
+      };
+      xhr.onload = () => (xhr.status >= 200 && xhr.status < 300) ? resolve() : reject(new Error('S3 upload failed'));
+      xhr.onerror = () => reject(new Error('Network error during upload'));
+      xhr.send(file);
+    });
+  }
+
+  el('uploadForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    el('uploadMsg').innerHTML = '';
+    const file = el('relFile').files[0];
+    const title = el('relTitle').value.trim();
+    const category = el('relCategory').value;
+
+    if (!file) return;
+    const fileType = ALLOWED_TYPES[file.type];
+    if (!fileType) {
+      showMsg(el('uploadMsg'), 'Only PDF or Excel (.xlsx/.xls) files are allowed.', 'error');
+      return;
+    }
+    if (file.size > MAX_FILE_BYTES) {
+      showMsg(el('uploadMsg'), 'File is too large. Maximum size is 15 MB.', 'error');
+      return;
+    }
+
+    el('uploadBtn').disabled = true;
+    el('progressWrap').style.display = 'block';
+    el('progressBar').style.width = '0%';
+
+    try {
+      const presignRes = await fetch('/api/s3-presign', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Upload-Secret': ADMIN_UPLOAD_SECRET },
+        body: JSON.stringify({ filename: file.name, contentType: file.type, folder: 'releases' }),
+      });
+      if (!presignRes.ok) throw new Error('Could not get upload URL');
+      const { uploadUrl, publicUrl, key } = await presignRes.json();
+
+      await uploadToS3(uploadUrl, file, file.type, (pct) => { el('progressBar').style.width = pct + '%'; });
+
+      await addDoc(collection(db, 'releases'), {
+        title, category, fileType,
+        fileUrl: publicUrl, fileKey: key, fileName: file.name,
+        uploadedBy: currentUser.uid, uploadedByName: currentUser.email,
+        createdAt: serverTimestamp(),
+      });
+
+      showMsg(el('uploadMsg'), 'Published successfully.', 'success');
+      el('uploadForm').reset();
+      el('progressWrap').style.display = 'none';
+      loadReleases();
+    } catch (err) {
+      console.error(err);
+      showMsg(el('uploadMsg'), 'Upload failed. Please try again.', 'error');
+    } finally {
+      el('uploadBtn').disabled = false;
+    }
+  });
+
+  /* ---------------- Releases: list / delete ---------------- */
+
+  async function loadReleases(){
+    const tbody = el('releaseTableBody');
+    tbody.innerHTML = `<tr><td colspan="6" class="table-empty">Loading&hellip;</td></tr>`;
+    try {
+      const q = query(collection(db, 'releases'), orderBy('createdAt', 'desc'));
+      const snap = await getDocs(q);
+      if (snap.empty) {
+        tbody.innerHTML = `<tr><td colspan="6" class="table-empty">No releases published yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = snap.docs.map(d => {
+        const r = d.data();
+        return `
+          <tr>
+            <td>${escapeHtml(r.title || 'Untitled')}</td>
+            <td><span class="type-pill ${r.fileType === 'xlsx' ? 'xlsx' : 'pdf'}">${r.fileType === 'xlsx' ? 'XLS' : 'PDF'}</span></td>
+            <td><span class="cat-pill">${escapeHtml(r.category || '')}</span></td>
+            <td>${formatDate(r.createdAt)}</td>
+            <td>${escapeHtml(r.uploadedByName || '')}</td>
+            <td class="row-actions">
+              <a class="link-a" href="${r.fileUrl}" target="_blank" rel="noopener">View</a>
+              <button class="btn btn-danger btn-sm" data-id="${d.id}" data-action="delete-release">Delete</button>
+            </td>
+          </tr>`;
+      }).join('');
+    } catch (err) {
+      console.error(err);
+      tbody.innerHTML = `<tr><td colspan="6" class="table-empty">Could not load releases.</td></tr>`;
+    }
+  }
+
+  el('releaseTableBody').addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-action="delete-release"]');
+    if (!btn) return;
+    if (!confirm('Delete this release? This cannot be undone.')) return;
+    btn.disabled = true;
+    try {
+      await deleteDoc(doc(db, 'releases', btn.dataset.id));
+      loadReleases();
+    } catch (err) {
+      alert('Could not delete this release.');
+      btn.disabled = false;
+    }
+  });
+
+  /* ---------------- Manage Admins (superadmin only) ---------------- */
+
+  el('addAdminForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    el('adminMsg').innerHTML = '';
+    if (currentRole !== 'superadmin') return;
+
+    const name = el('newAdminName').value.trim();
+    const email = el('newAdminEmail').value.trim();
+    const password = el('newAdminPassword').value;
+    const role = el('newAdminRole').value;
+
+    el('addAdminBtn').disabled = true;
+    // A secondary Firebase app instance is used so creating the new account
+    // doesn't sign the current Super Admin out of their own session.
+    const secondaryApp = initializeApp(firebaseConfig, 'Secondary-' + Date.now());
+    const secondaryAuth = getAuth(secondaryApp);
+    try {
+      const cred = await createUserWithEmailAndPassword(secondaryAuth, email, password);
+      await setDoc(doc(db, 'admins', cred.user.uid), {
+        name, email, role,
+        createdAt: serverTimestamp(),
+        createdBy: currentUser.email,
+      });
+      await signOut(secondaryAuth);
+      showMsg(el('adminMsg'), `${role === 'superadmin' ? 'Super Admin' : 'Admin'} account created.`, 'success');
+      el('addAdminForm').reset();
+      loadAdmins();
+    } catch (err) {
+      console.error(err);
+      const text = err.code === 'auth/email-already-in-use'
+        ? 'An account with this email already exists.'
+        : 'Could not create account. Check the details and try again.';
+      showMsg(el('adminMsg'), text, 'error');
+    } finally {
+      el('addAdminBtn').disabled = false;
+    }
+  });
+
+  async function loadAdmins(){
+    const tbody = el('adminTableBody');
+    tbody.innerHTML = `<tr><td colspan="5" class="table-empty">Loading&hellip;</td></tr>`;
+    try {
+      const snap = await getDocs(collection(db, 'admins'));
+      if (snap.empty) {
+        tbody.innerHTML = `<tr><td colspan="5" class="table-empty">No admin accounts found.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = snap.docs.map(d => {
+        const a = d.data();
+        const isSelf = d.id === currentUser.uid;
+        return `
+          <tr>
+            <td>${escapeHtml(a.name || '')}</td>
+            <td>${escapeHtml(a.email || '')}</td>
+            <td><span class="cat-pill">${a.role === 'superadmin' ? 'Super Admin' : 'Admin'}</span></td>
+            <td>${formatDate(a.createdAt)}</td>
+            <td>
+              ${isSelf ? '<span style="color:var(--muted);font-size:12px;">Current user</span>'
+                : `<button class="btn btn-danger btn-sm" data-id="${d.id}" data-action="delete-admin">Remove</button>`}
+            </td>
+          </tr>`;
+      }).join('');
+    } catch (err) {
+      console.error(err);
+      tbody.innerHTML = `<tr><td colspan="5" class="table-empty">Could not load admin accounts.</td></tr>`;
+    }
+  }
+
+  el('adminTableBody').addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-action="delete-admin"]');
+    if (!btn) return;
+    if (!confirm('Remove this account\'s access to the admin panel?')) return;
+    btn.disabled = true;
+    try {
+      await deleteDoc(doc(db, 'admins', btn.dataset.id));
+      loadAdmins();
+    } catch (err) {
+      alert('Could not remove this account.');
+      btn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>
